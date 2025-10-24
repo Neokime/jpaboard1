@@ -1,10 +1,7 @@
 package org.pgm.jpademo.domain;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +18,8 @@ public class Reply {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long rno;
     private Long bno;
-    private String title;
     private String content;
     private String writer;
+    @Transient
+    private String memo;
 }
